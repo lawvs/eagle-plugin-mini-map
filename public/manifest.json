@@ -3,7 +3,9 @@
   "version": "0.2.1",
   "platform": "all",
   "arch": "all",
-  "name": "Mini Map",
+  "name": "{{manifest.app.name}}",
+  "languages": ["en", "zh_CN", "zh_TW", "ja_JP"],
+  "fallbackLanguage": "en",
   "logo": "logo.png",
   "keywords": [
     "map",

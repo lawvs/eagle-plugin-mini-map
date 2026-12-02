@@ -45,6 +45,7 @@ const emitTheme = (theme: EagleTheme) => {
 export const mockEagle: Eagle = {
   app: {
     theme: "LIGHT",
+    locale: "en",
     platform: "darwin",
     isDarkColors: () => false,
   },

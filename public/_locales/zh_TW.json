@@ -1,0 +1,41 @@
+{
+  "manifest": { "app": { "name": "迷你地圖" } },
+  "settings": {
+    "title": "設定",
+    "theme": "主題",
+    "mapStyle": "地圖樣式",
+    "openIn": "外部地圖",
+    "eagle": "跟隨 Eagle",
+    "auto": "跟隨主題",
+    "light": "淺色",
+    "dark": "深色"
+  },
+  "status": {
+    "loading": "正在讀取 EXIF 資料…",
+    "no-selection": "在 Eagle 中選取一張圖片，即可查看拍攝位置。",
+    "no-gps": "找不到 GPS 資料。",
+    "error": "無法讀取圖片的中繼資料。"
+  },
+  "coordinates": {
+    "latitude": "緯度",
+    "longitude": "經度",
+    "altitude": "海拔",
+    "meters": "{{value}} 公尺",
+    "unknown": "未知"
+  },
+  "map": {
+    "title": "地圖",
+    "loading": "正在載入地圖…",
+    "zoomIn": "放大",
+    "zoomOut": "縮小",
+    "location": "拍攝位置",
+    "viewOn": "在{{provider}}中查看"
+  },
+  "providers": {
+    "openstreetmap": "OpenStreetMap",
+    "google": "Google 地圖",
+    "apple": "Apple 地圖",
+    "amap": "高德地圖",
+    "baidu": "百度地圖"
+  }
+}

@@ -9,8 +9,9 @@ import {
 } from "react";
 import { useIsDarkTheme } from "../hooks/use-is-dark-theme";
 import { usePluginSettings } from "../hooks/use-plugin-settings";
+import { useTranslation } from "../i18n";
 import {
-  EXTERNAL_MAP_PROVIDER_OPTIONS,
+  externalMapProviderSchema,
   type ExternalMapProvider,
 } from "../lib/external-map";
 import type {
@@ -18,30 +19,14 @@ import type {
   ThemePreference,
 } from "../lib/plugin-settings";
 
-interface SettingOption<Value extends string> {
-  label: string;
-  value: Value;
-}
-
 interface SettingSelectProps<Value extends string> {
   isDark: boolean;
   label: string;
   onValueChange: (value: Value) => void;
-  options: readonly SettingOption<Value>[];
+  options: readonly Value[];
+  getOptionLabel: (value: Value) => string;
   value: Value;
 }
-
-const THEME_OPTIONS = [
-  { value: "eagle", label: "Follow Eagle" },
-  { value: "light", label: "Light" },
-  { value: "dark", label: "Dark" },
-] as const satisfies readonly SettingOption<ThemePreference>[];
-
-const MAP_STYLE_OPTIONS = [
-  { value: "auto", label: "Match theme" },
-  { value: "light", label: "Light" },
-  { value: "dark", label: "Dark" },
-] as const satisfies readonly SettingOption<MapStylePreference>[];
 
 const SETTINGS_DIALOG_ID = "settings-dialog";
 
@@ -84,6 +69,7 @@ function SettingSelect<Value extends string>({
   label,
   onValueChange,
   options,
+  getOptionLabel,
   value,
 }: SettingSelectProps<Value>) {
   const handleChange = (event: ChangeEvent<HTMLSelectElement>) => {
@@ -101,8 +87,8 @@ function SettingSelect<Value extends string>({
       <span>{label}</span>
       <select value={value} onChange={handleChange} className={selectClassName}>
         {options.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
+          <option key={option} value={option}>
+            {getOptionLabel(option)}
           </option>
         ))}
       </select>
@@ -112,6 +98,7 @@ function SettingSelect<Value extends string>({
 
 export function SettingsMenu() {
   const isDark = useIsDarkTheme();
+  const t = useTranslation();
   const { settings, updateSettings } = usePluginSettings();
   const [isOpen, setIsOpen] = useState(false);
   const layerRef = useRef<HTMLDivElement>(null);
@@ -145,8 +132,8 @@ export function SettingsMenu() {
         type="button"
         aria-controls={SETTINGS_DIALOG_ID}
         aria-expanded={isOpen}
-        aria-label="Settings"
-        title="Settings"
+        aria-label={t("settings.title")}
+        title={t("settings.title")}
         onClick={() => setIsOpen((current) => !current)}
         className={`flex size-7 cursor-pointer items-center justify-center rounded-md border shadow-sm transition duration-150 focus-visible:ring-2 focus-visible:ring-sky-400/60 focus-visible:outline-none ${
           isOpen
@@ -165,7 +152,7 @@ export function SettingsMenu() {
         <div
           id={SETTINGS_DIALOG_ID}
           role="dialog"
-          aria-label="Settings"
+          aria-label={t("settings.title")}
           className={`absolute top-full right-0 mt-2 w-56 max-w-[calc(100vw-1.5rem)] space-y-3 rounded-xl border p-3 shadow-xl backdrop-blur-md transition-colors ${
             isDark
               ? "border-white/10 bg-slate-900 text-white/90 shadow-black/50"
@@ -174,25 +161,28 @@ export function SettingsMenu() {
         >
           <SettingSelect
             isDark={isDark}
-            label="Theme"
+            label={t("settings.theme")}
             onValueChange={handleThemeChange}
-            options={THEME_OPTIONS}
+            options={["eagle", "light", "dark"]}
+            getOptionLabel={(value) => t(`settings.${value}`)}
             value={settings.theme}
           />
 
           <SettingSelect
             isDark={isDark}
-            label="Map style"
+            label={t("settings.mapStyle")}
             onValueChange={handleMapStyleChange}
-            options={MAP_STYLE_OPTIONS}
+            options={["auto", "light", "dark"]}
+            getOptionLabel={(value) => t(`settings.${value}`)}
             value={settings.mapStyle}
           />
 
           <SettingSelect
             isDark={isDark}
-            label="Open in"
+            label={t("settings.openIn")}
             onValueChange={handleExternalMapProviderChange}
-            options={EXTERNAL_MAP_PROVIDER_OPTIONS}
+            options={externalMapProviderSchema.options}
+            getOptionLabel={(value) => t(`providers.${value}`)}
             value={settings.externalMapProvider}
           />
         </div>

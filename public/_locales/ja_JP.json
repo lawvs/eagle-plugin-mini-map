@@ -1,0 +1,41 @@
+{
+  "manifest": { "app": { "name": "ミニマップ" } },
+  "settings": {
+    "title": "設定",
+    "theme": "テーマ",
+    "mapStyle": "地図のスタイル",
+    "openIn": "外部地図サービス",
+    "eagle": "Eagle の設定に合わせる",
+    "auto": "テーマに合わせる",
+    "light": "ライト",
+    "dark": "ダーク"
+  },
+  "status": {
+    "loading": "EXIF データを読み込み中…",
+    "no-selection": "Eagle で画像を選択すると、撮影場所が表示されます。",
+    "no-gps": "GPS データが見つかりません。",
+    "error": "画像のメタデータを読み取れませんでした。"
+  },
+  "coordinates": {
+    "latitude": "緯度",
+    "longitude": "経度",
+    "altitude": "標高",
+    "meters": "{{value}} m",
+    "unknown": "不明"
+  },
+  "map": {
+    "title": "地図",
+    "loading": "地図を読み込み中…",
+    "zoomIn": "拡大",
+    "zoomOut": "縮小",
+    "location": "撮影場所",
+    "viewOn": "{{provider}}で見る"
+  },
+  "providers": {
+    "openstreetmap": "OpenStreetMap",
+    "google": "Google マップ",
+    "apple": "Apple マップ",
+    "amap": "高徳地図",
+    "baidu": "百度地図"
+  }
+}

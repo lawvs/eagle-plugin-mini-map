@@ -1,4 +1,17 @@
 import manifest from "../../public/manifest.json";
+import type { Translate } from "../i18n";
+
+declare global {
+  interface Window {
+    i18next: {
+      t: Translate;
+      on?: (
+        event: "languageChanged",
+        callback: (language: string) => void,
+      ) => void;
+    };
+  }
+}
 
 interface Item {
   // Instance methods
@@ -100,6 +113,8 @@ interface Eagle extends EagleEvent {
      * @see https://developer.eagle.cool/plugin-api/api/app#theme
      */
     theme: EagleTheme;
+    /** Eagle's UI language, for example `zh_TW`. */
+    locale: string;
     platform: string;
     isDarkColors: () => boolean;
   };

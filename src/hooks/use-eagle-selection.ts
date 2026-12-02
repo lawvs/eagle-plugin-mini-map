@@ -47,7 +47,7 @@ export function useEagleSelection() {
       console.error("Failed to load Eagle selection", error);
       setSelectionState({
         status: "error",
-        message: error instanceof Error ? error.message : "Unexpected error",
+        message: error instanceof Error ? error.message : "",
       });
     }
   });

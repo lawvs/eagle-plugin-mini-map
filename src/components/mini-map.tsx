@@ -4,6 +4,7 @@ import { useCallback, useState } from "react";
 import Map from "react-map-gl/maplibre";
 import { useIsDarkTheme } from "../hooks/use-is-dark-theme";
 import { usePluginSettings } from "../hooks/use-plugin-settings";
+import { useTranslation } from "../i18n";
 import { MAP_ZOOM, type MapStylePreference } from "../lib/plugin-settings";
 import type { Coordinates } from "../types";
 import { ZoomControls } from "./zoom-controls";
@@ -28,6 +29,7 @@ function resolveMapStyle(
 
 export function MiniMap({ latitude, longitude, label }: MiniMapProps) {
   const isDark = useIsDarkTheme();
+  const t = useTranslation();
   const { settings, updateSettings } = usePluginSettings();
   const mapStyle = resolveMapStyle(settings.mapStyle, isDark);
   const [isLoaded, setIsLoaded] = useState(false);
@@ -60,31 +62,38 @@ export function MiniMap({ latitude, longitude, label }: MiniMapProps) {
         isDark ? "border-white/10 bg-black/10" : "border-slate-200 bg-slate-100"
       }`}
     >
-      <Map
-        key={`${latitude}-${longitude}`}
-        mapLib={import("maplibre-gl")}
-        workerUrl={workerUrl}
-        reuseMaps
-        initialViewState={{
-          latitude,
-          longitude,
-          zoom,
-          bearing: 0,
-          pitch: 0,
-        }}
-        latitude={latitude}
-        longitude={longitude}
-        zoom={zoom}
-        minZoom={MAP_ZOOM.min}
-        maxZoom={MAP_ZOOM.max}
-        style={{ width: "100%", height: "100%" }}
-        mapStyle={mapStyle}
-        attributionControl={false}
-        interactive={false}
-        onLoad={handleLoad}
-      />
+      {/* The static map is named by its marker below, including on language changes. */}
+      <div aria-hidden="true" className="h-full">
+        <Map
+          key={`${latitude}-${longitude}`}
+          mapLib={import("maplibre-gl")}
+          workerUrl={workerUrl}
+          reuseMaps
+          initialViewState={{
+            latitude,
+            longitude,
+            zoom,
+            bearing: 0,
+            pitch: 0,
+          }}
+          latitude={latitude}
+          longitude={longitude}
+          zoom={zoom}
+          minZoom={MAP_ZOOM.min}
+          maxZoom={MAP_ZOOM.max}
+          style={{ width: "100%", height: "100%" }}
+          mapStyle={mapStyle}
+          attributionControl={false}
+          interactive={false}
+          onLoad={handleLoad}
+        />
+      </div>
 
-      <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+      <div
+        role="img"
+        aria-label={t("map.title")}
+        className="pointer-events-none absolute inset-0 flex items-center justify-center"
+      >
         <div className="relative">
           <span className="absolute top-1/2 left-1/2 block h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/60 bg-sky-400/60 blur-xl" />
           <span className="absolute top-1/2 left-1/2 block h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/90 bg-sky-500" />
@@ -100,7 +109,7 @@ export function MiniMap({ latitude, longitude, label }: MiniMapProps) {
               : "bg-white/80 text-slate-600"
           }`}
         >
-          Loading map...
+          {t("map.loading")}
         </div>
       )}
 
