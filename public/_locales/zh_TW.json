@@ -28,7 +28,6 @@
     "loading": "正在載入地圖…",
     "zoomIn": "放大",
     "zoomOut": "縮小",
-    "location": "拍攝位置",
     "viewOn": "在{{provider}}中查看"
   },
   "providers": {

@@ -28,7 +28,6 @@
     "loading": "地図を読み込み中…",
     "zoomIn": "拡大",
     "zoomOut": "縮小",
-    "location": "撮影場所",
     "viewOn": "{{provider}}で見る"
   },
   "providers": {

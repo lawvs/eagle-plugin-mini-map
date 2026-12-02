@@ -28,7 +28,6 @@
     "loading": "正在加载地图…",
     "zoomIn": "放大",
     "zoomOut": "缩小",
-    "location": "拍摄位置",
     "viewOn": "在{{provider}}中查看"
   },
   "providers": {

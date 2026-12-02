@@ -28,7 +28,6 @@
     "loading": "Loading map...",
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
-    "location": "Location",
     "viewOn": "View on {{provider}}"
   },
   "providers": {

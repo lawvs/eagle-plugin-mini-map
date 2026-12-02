@@ -5,7 +5,7 @@ import { IN_EAGLE } from "../eagle/env";
 import { useIsDarkTheme } from "../hooks/use-is-dark-theme";
 import { usePluginSettings } from "../hooks/use-plugin-settings";
 import { useTranslation } from "../i18n";
-import { buildExternalMapUrl } from "../lib/external-map";
+import { getExternalMap } from "../lib/external-map";
 import type { Coordinates } from "../types";
 
 interface ExternalMapLinkProps {
@@ -17,7 +17,7 @@ export function ExternalMapLink({ coordinates }: ExternalMapLinkProps) {
   const { settings } = usePluginSettings();
   const t = useTranslation();
   const provider = settings.externalMapProvider;
-  const url = buildExternalMapUrl(provider, coordinates, t("map.location"));
+  const { url } = getExternalMap(provider, coordinates);
 
   const openInEagle = async () => {
     try {
