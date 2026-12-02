@@ -1,8 +1,6 @@
 import type { TFunction } from "i18next";
 import { createContext, useContext } from "react";
 import type en from "../../public/_locales/en.json";
-import { eagle } from "../eagle";
-import { IN_EAGLE } from "../eagle/env";
 
 declare module "i18next" {
   interface CustomTypeOptions {
@@ -19,7 +17,7 @@ export function useTranslation(): Translate {
   return t;
 }
 
-function resolveLocale(languages: readonly string[]) {
+export function resolveLocale(languages: readonly string[]) {
   for (const language of languages) {
     // Eagle uses underscores; browsers use BCP 47 tags such as zh-Hant-HK.
     const locale = new Intl.Locale(language.replace("_", "-"));
@@ -36,28 +34,3 @@ function resolveLocale(languages: readonly string[]) {
 }
 
 export type Locale = ReturnType<typeof resolveLocale>;
-
-export function observeTranslations(
-  notify: (locale: Locale, t: Translate) => void,
-): void {
-  if (IN_EAGLE) {
-    // Eagle loads the manifest's _locales and supplies i18next at plugin creation.
-    // https://developer.eagle.cool/plugin-api/tutorial/i18n
-    eagle.onPluginCreate(() => {
-      const { i18next } = window;
-      const publish = (language: string) =>
-        notify(resolveLocale([language]), i18next.t.bind(i18next));
-      publish(eagle.app.locale);
-      i18next.on?.("languageChanged", publish);
-    });
-  } else {
-    void import("./browser").then(({ getBrowserTranslation }) => {
-      const publish = () => {
-        const locale = resolveLocale(navigator.languages);
-        notify(locale, getBrowserTranslation(locale));
-      };
-      publish();
-      window.addEventListener("languagechange", publish);
-    });
-  }
-}
