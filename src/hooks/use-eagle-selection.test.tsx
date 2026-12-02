@@ -50,12 +50,12 @@ const mocks = vi.hoisted(() => {
           options?: { signal?: AbortSignal },
         ) => Promise<MinimalResult>
       >(),
-    onPluginCreate: vi.fn<(callback: () => void) => void>((callback) => {
+    onPluginCreate: (callback: () => void) => {
       callbacks.create.push(callback);
-    }),
-    onPluginRun: vi.fn<(callback: () => void) => void>((callback) => {
+    },
+    onPluginRun: (callback: () => void) => {
       callbacks.run.push(callback);
-    }),
+    },
   };
 });
 
@@ -179,8 +179,8 @@ describe("useEagleSelection", () => {
       wrapper: StrictModeWrapper,
     });
 
-    expect(mocks.onPluginCreate).toHaveBeenCalledTimes(1);
-    expect(mocks.onPluginRun).toHaveBeenCalledTimes(1);
+    expect(mocks.callbacks.create).toHaveLength(1);
+    expect(mocks.callbacks.run).toHaveLength(1);
 
     secondRender.unmount();
   });

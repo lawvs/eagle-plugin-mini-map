@@ -1,4 +1,5 @@
 import "maplibre-gl/dist/maplibre-gl.css";
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import { useCallback, useState } from "react";
 import Map from "react-map-gl/maplibre";
 import { useIsDarkTheme } from "../hooks/use-is-dark-theme";
@@ -62,6 +63,7 @@ export function MiniMap({ latitude, longitude, label }: MiniMapProps) {
       <Map
         key={`${latitude}-${longitude}`}
         mapLib={import("maplibre-gl")}
+        workerUrl={workerUrl}
         reuseMaps
         initialViewState={{
           latitude,
