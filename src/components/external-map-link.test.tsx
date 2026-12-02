@@ -1,13 +1,8 @@
 // @vitest-environment jsdom
 
-import {
-  cleanup,
-  fireEvent,
-  render,
-  screen,
-  waitFor,
-} from "@testing-library/react";
+import { cleanup, fireEvent, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { renderWithTranslations as render } from "../i18n/test-render";
 import { ExternalMapLink } from "./external-map-link";
 
 const mocks = vi.hoisted(() => ({

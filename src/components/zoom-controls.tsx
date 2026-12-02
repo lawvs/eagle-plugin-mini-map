@@ -1,5 +1,6 @@
 import { Minus, Plus } from "lucide-react";
 import { useIsDarkTheme } from "../hooks/use-is-dark-theme";
+import { useTranslation } from "../i18n";
 
 interface ZoomControlsProps {
   onZoomIn: () => void;
@@ -15,6 +16,7 @@ export function ZoomControls({
   canZoomOut,
 }: ZoomControlsProps) {
   const isDark = useIsDarkTheme();
+  const t = useTranslation();
   return (
     <div
       className={`flex flex-col overflow-hidden rounded-md border shadow-sm [&>button:not(:last-child)]:border-b [&>button:not(:last-child)]:border-white/20 ${
@@ -24,7 +26,7 @@ export function ZoomControls({
       }`}
     >
       <button
-        aria-label="Zoom in"
+        aria-label={t("map.zoomIn")}
         type="button"
         onClick={onZoomIn}
         disabled={!canZoomIn}
@@ -37,7 +39,7 @@ export function ZoomControls({
         <Plus aria-hidden="true" className="size-3" />
       </button>
       <button
-        aria-label="Zoom out"
+        aria-label={t("map.zoomOut")}
         type="button"
         onClick={onZoomOut}
         disabled={!canZoomOut}

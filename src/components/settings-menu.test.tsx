@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
 
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { PluginSettings } from "../lib/plugin-settings";
+import { renderWithTranslations as render } from "../i18n/test-render";
 import { SettingsMenu } from "./settings-menu";
 
 const mocks = vi.hoisted(() => {

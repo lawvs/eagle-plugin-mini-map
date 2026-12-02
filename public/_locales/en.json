@@ -1,0 +1,40 @@
+{
+  "manifest": { "app": { "name": "Mini Map" } },
+  "settings": {
+    "title": "Settings",
+    "theme": "Theme",
+    "mapStyle": "Map style",
+    "openIn": "Open in",
+    "eagle": "Follow Eagle",
+    "auto": "Match theme",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "status": {
+    "loading": "Retrieving EXIF data...",
+    "no-selection": "Select an image in Eagle to view its location.",
+    "no-gps": "No GPS data found.",
+    "error": "Unable to read metadata."
+  },
+  "coordinates": {
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "altitude": "Altitude",
+    "meters": "{{value}} m",
+    "unknown": "Unknown"
+  },
+  "map": {
+    "title": "Map",
+    "loading": "Loading map...",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "viewOn": "View on {{provider}}"
+  },
+  "providers": {
+    "openstreetmap": "OpenStreetMap",
+    "google": "Google Maps",
+    "apple": "Apple Maps",
+    "amap": "AMap",
+    "baidu": "Baidu Maps"
+  }
+}

@@ -1,4 +1,5 @@
 import { useIsDarkTheme } from "../hooks/use-is-dark-theme";
+import { useTranslation } from "../i18n";
 import type { Coordinates } from "../types";
 
 interface CoordinatesGridProps {
@@ -7,12 +8,13 @@ interface CoordinatesGridProps {
 
 export function CoordinatesGrid({ coordinates }: CoordinatesGridProps) {
   const isDark = useIsDarkTheme();
+  const t = useTranslation();
   const formattedLat = coordinates.latitude.toFixed(3);
   const formattedLng = coordinates.longitude.toFixed(3);
   const formattedAlt =
     coordinates.altitude != null
-      ? `${coordinates.altitude.toFixed(0)} m`
-      : "Unknown";
+      ? t("coordinates.meters", { value: coordinates.altitude.toFixed(0) })
+      : t("coordinates.unknown");
 
   return (
     <dl
@@ -30,7 +32,7 @@ export function CoordinatesGrid({ coordinates }: CoordinatesGridProps) {
             isDark ? "text-white/50" : "text-slate-500"
           }`}
         >
-          Latitude
+          {t("coordinates.latitude")}
         </dt>
         <dd
           className={`text-base font-semibold transition-colors ${
@@ -50,7 +52,7 @@ export function CoordinatesGrid({ coordinates }: CoordinatesGridProps) {
             isDark ? "text-white/50" : "text-slate-500"
           }`}
         >
-          Longitude
+          {t("coordinates.longitude")}
         </dt>
         <dd
           className={`text-base font-semibold transition-colors ${
@@ -70,7 +72,7 @@ export function CoordinatesGrid({ coordinates }: CoordinatesGridProps) {
             isDark ? "text-white/50" : "text-slate-500"
           }`}
         >
-          Altitude
+          {t("coordinates.altitude")}
         </dt>
         <dd
           className={`text-base font-semibold transition-colors ${
